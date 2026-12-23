@@ -1,4 +1,6 @@
 import os
+from pathlib import Path
+
 import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
 from dotenv import load_dotenv
@@ -15,12 +17,21 @@ except StreamlitSecretNotFoundError:
 st.set_page_config(page_title="CUSTOMER SUPPORT", page_icon="🤵🏽", layout="wide")
 # Header with two logos
 col1, col2, col3 = st.columns([1, 4, 1])
+app_dir = Path(__file__).resolve().parent
 
 with col1:
-    st.image("innomatics_logo.jpeg", width=200)
+    logo_path = app_dir / "innomatics_logo.jpeg"
+    if logo_path.is_file():
+        st.image(str(logo_path), width=200)
+    else:
+        st.warning("Add `innomatics_logo.jpeg` to the repository next to `app.py`.")
 
 with col3:
-    st.image("images.jpeg", width=200)
+    logo_path = app_dir / "images.jpeg"
+    if logo_path.is_file():
+        st.image(str(logo_path), width=200)
+    else:
+        st.warning("Add `images.jpeg` to the repository next to `app.py`.")
 
 st.title("🤵🏽Customer Support Chatbot")
 
