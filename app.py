@@ -14,24 +14,6 @@ try:
 except StreamlitSecretNotFoundError:
     pass
 
-st.set_page_config(page_title="CUSTOMER SUPPORT", page_icon="🤵🏽", layout="wide")
-# Header with two logos
-col1, col2, col3 = st.columns([1, 4, 1])
-app_dir = Path(__file__).resolve().parent
-
-with col1:
-    logo_path = app_dir / "innomatics_logo.jpeg"
-    if logo_path.is_file():
-        st.image(str(logo_path), width=200)
-    else:
-        st.warning("Add `innomatics_logo.jpeg` to the repository next to `app.py`.")
-
-with col3:
-    logo_path = app_dir / "images.jpeg"
-    if logo_path.is_file():
-        st.image(str(logo_path), width=200)
-    else:
-        st.warning("Add `images.jpeg` to the repository next to `app.py`.")
 
 st.title("🤵🏽Customer Support Chatbot")
 
