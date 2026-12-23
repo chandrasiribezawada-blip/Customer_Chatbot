@@ -1,11 +1,16 @@
 import os
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 from dotenv import load_dotenv
 from groq import Groq
 
 load_dotenv()
 
 api_key = os.getenv("GROQ_API_KEY")
+try:
+    api_key = st.secrets.get("GROQ_API_KEY", api_key)
+except StreamlitSecretNotFoundError:
+    pass
 
 st.set_page_config(page_title="CUSTOMER SUPPORT", page_icon="🤵🏽", layout="wide")
 # Header with two logos
